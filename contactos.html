@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contactos — Electronics Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1120;--fg:#e8edf5;--card:#111827;--primary:#1d6bff;--muted:#6b7fa0;--border:rgba(255,255,255,0.08);--secondary:#1a2540}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,17,32,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 2rem}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:32px;height:32px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.logo-text{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase}
+footer{border-top:1px solid var(--border);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer span{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+main{padding-top:64px;max-width:1000px;margin:0 auto;padding-left:2rem;padding-right:2rem}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;background:none;transition:color .2s;margin-left:auto}
+.back-btn:hover{color:var(--fg)}
+.back-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+.page-header{padding:4rem 0 3rem}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--primary);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem}
+.page-header h1{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(3rem,7vw,5rem);line-height:1;letter-spacing:-.02em;margin-bottom:1rem}
+.accent-line{width:48px;height:2px;background:var(--primary)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-bottom:5rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.contact-info p{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem}
+.contact-card{display:flex;align-items:center;gap:1rem;padding:1.25rem;border-radius:12px;border:1px solid var(--border);background:var(--card);margin-bottom:1rem;transition:border-color .2s,transform .2s;cursor:pointer}
+.contact-card:hover{border-color:var(--primary);transform:translateY(-1px)}
+.contact-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon.green{background:rgba(34,197,94,.1)}
+.contact-icon.blue{background:rgba(29,107,255,.1)}
+.contact-icon svg{width:22px;height:22px;fill:none;stroke-width:1.8}
+.contact-icon.green svg{stroke:#4ade80}
+.contact-icon.blue svg{stroke:var(--primary)}
+.contact-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.contact-value{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.2rem;word-break:break-all}
+.contact-value.small{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500}
+.hours-box{padding:1.25rem;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.02)}
+.hours-box .contact-label{margin-bottom:.75rem}
+.hours-box p{font-size:.9rem;color:var(--fg);margin-bottom:4px}
+.hours-box p.dim{color:var(--muted)}
+form h3{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.3rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+.field{margin-bottom:1rem}
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+input,textarea{width:100%;padding:.75rem 1rem;border-radius:8px;background:#1a2540;border:1px solid var(--border);color:var(--fg);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s;resize:none}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(29,107,255,.15)}
+.submit-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:.9rem;border-radius:8px;background:var(--primary);border:none;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.submit-btn:hover{background:#1558e0}
+.submit-btn svg{width:16px;height:16px;stroke:#fff;stroke-width:2;fill:none}
+.form-note{text-align:center;font-size:.75rem;color:var(--muted);margin-top:.75rem}
+.success{display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem;border-radius:12px;border:1px solid rgba(74,222,128,.3);background:rgba(74,222,128,.05);text-align:center}
+.success svg{width:48px;height:48px;stroke:#4ade80;stroke-width:1.5;fill:none}
+.success h3{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:600}
+.success p{color:var(--muted);font-size:.9rem}
+.success a{color:var(--primary);font-size:.85rem;margin-top:.5rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    <span class="logo-text">Electronics Services</span>
+  </div>
+  <a class="back-btn" href="index.html">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 6l-6 6 6 6"/></svg>
+    Volver
+  </a>
+</header>
+
+<main>
+  <div class="page-header">
+    <p class="eyebrow">— Página de contacto</p>
+    <h1>CONTACTOS</h1>
+    <div class="accent-line"></div>
+  </div>
+
+  <div class="grid">
+    <!-- INFO -->
+    <div class="contact-info">
+      <p>Estamos disponibles para atender tus consultas y presupuestos sin compromiso. Contáctanos por WhatsApp, correo electrónico o rellena el formulario.</p>
+
+      <a class="contact-card" href="https://wa.me/34643121997" target="_blank" rel="noopener">
+        <div class="contact-icon green">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">WhatsApp</p>
+          <p class="contact-value">+34 643 121 997</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="mailto:ing.luissanabria@gmail.com">
+        <div class="contact-icon blue">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Correo Electrónico</p>
+          <p class="contact-value small">ing.luissanabria@gmail.com</p>
+        </div>
+      </a>
+
+      <div class="hours-box">
+        <p class="contact-label">Horario de atención</p>
+        <p>Lunes — Viernes: 09:00 – 18:00</p>
+        <p class="dim">Sábado: 09:00 – 13:00</p>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div>
+      <div id="form-wrap">
+        <form id="contact-form" onsubmit="sendForm(event)">
+          <h3>Envíanos un mensaje</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required/>
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+34 000 000 000"/>
+            </div>
+          </div>
+          <div class="field">
+            <label for="asunto">Asunto *</label>
+            <input type="text" id="asunto" name="asunto" placeholder="¿En qué podemos ayudarte?" required/>
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Describe tu problema o consulta con detalle..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Enviar Mensaje
+          </button>
+          <p class="form-note">Al enviar, se abrirá tu cliente de correo con los datos.</p>
+        </form>
+      </div>
+
+      <div class="success" id="success-msg">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h3>¡Mensaje enviado!</h3>
+        <p>Se ha abierto tu cliente de correo. Nos pondremos en contacto pronto.</p>
+        <a onclick="resetForm()">Enviar otro mensaje</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Electronics Services © 2025</span>
+  <a href="index.html" style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">← Volver al inicio</a>
+</footer>
+
+<script>
+function sendForm(e) {
+  e.preventDefault();
+  var nombre = document.getElementById('nombre').value;
+  var telefono = document.getElementById('telefono').value;
+  var asunto = document.getElementById('asunto').value;
+  var mensaje = document.getElementById('mensaje').value;
+  var subject = encodeURIComponent('[Electronics Services] ' + asunto);
+  var body = encodeURIComponent('Nombre: ' + nombre + '\nTeléfono: ' + telefono + '\n\nMensaje:\n' + mensaje);
+  window.open('mailto:ing.luissanabria@gmail.com?subject=' + subject + '&body=' + body);
+  document.getElementById('form-wrap').style.display = 'none';
+  var s = document.getElementById('success-msg');
+  s.style.display = 'flex';
+}
+function resetForm() {
+  document.getElementById('contact-form').reset();
+  document.getElementById('form-wrap').style.display = 'block';
+  document.getElementById('success-msg').style.display = 'none';
+}
+</script>
+</body>
+</html>

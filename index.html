@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Electronics Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1120;--fg:#e8edf5;--card:#111827;--primary:#1d6bff;--muted:#6b7fa0;--border:rgba(255,255,255,0.08);--secondary:#1a2540}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,17,32,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 2rem}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:32px;height:32px;background:var(--primary);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.logo-text{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase}
+footer{border-top:1px solid var(--border);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer span{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+main{padding-top:64px}
+.hero{position:relative;overflow:hidden;padding:5rem 2rem 3rem;text-align:center}
+.hero::before{content:'';position:absolute;top:0;left:25%;width:24rem;height:24rem;background:rgba(29,107,255,.10);border-radius:50%;filter:blur(80px);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;right:25%;width:20rem;height:20rem;background:rgba(29,107,255,.07);border-radius:50%;filter:blur(80px);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;border:1px solid rgba(29,107,255,.35);background:rgba(29,107,255,.10);color:var(--primary);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
+.badge-dot{width:6px;height:6px;background:var(--primary);border-radius:50%;animation:pulse 2s infinite}
+h1{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(3rem,8vw,5.5rem);line-height:1;margin-bottom:1.5rem}
+h1 span{color:var(--primary)}
+.hero-sub{font-size:1.2rem;color:var(--muted);font-weight:300;margin-bottom:.75rem}
+.hero-desc{font-size:.95rem;color:var(--muted);max-width:36rem;margin:0 auto;line-height:1.7}
+.images{max-width:1200px;margin:0 auto;padding:0 2rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){.images{grid-template-columns:1fr}}
+.img-wrap{position:relative;border-radius:12px;overflow:hidden;background:var(--secondary);aspect-ratio:16/9}
+.img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,17,32,.6),transparent)}
+.img-label{position:absolute;bottom:1rem;left:1rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.5);letter-spacing:.15em;text-transform:uppercase;z-index:1}
+.services{max-width:1200px;margin:0 auto;padding:0 2rem 5rem}
+.section-title{text-align:center;margin-bottom:2rem}
+.section-title h2{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.4rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.section-title .line{width:48px;height:2px;background:var(--primary);margin:8px auto 0}
+.btn-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+@media(max-width:900px){.btn-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.btn-grid{grid-template-columns:repeat(2,1fr)}}
+.svc-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:1.75rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--fg);cursor:pointer;transition:border-color .25s,background .25s,transform .2s;text-align:center}
+.svc-btn:hover{border-color:var(--primary);background:var(--secondary);transform:translateY(-2px)}
+.svc-btn.primary-btn{background:var(--primary);border-color:var(--primary);color:#fff}
+.svc-btn.primary-btn:hover{background:#1558e0;border-color:#1558e0}
+.svc-icon{width:48px;height:48px;border-radius:10px;background:rgba(29,107,255,.12);display:flex;align-items:center;justify-content:center}
+.svc-btn.primary-btn .svc-icon{background:rgba(255,255,255,.2)}
+.svc-icon svg{width:24px;height:24px;stroke:var(--primary);stroke-width:1.8;fill:none}
+.svc-btn.primary-btn .svc-icon svg{stroke:#fff}
+.svc-label{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.arrow{position:absolute;bottom:10px;right:12px;opacity:0;transition:opacity .2s}
+.svc-btn:hover .arrow{opacity:1}
+.arrow svg{width:14px;height:14px;stroke:var(--primary);stroke-width:2;fill:none}
+.svc-btn.primary-btn .arrow svg{stroke:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    <span class="logo-text">Electronics Services</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="badge"><span class="badge-dot"></span>Servicios Electrónicos Especializados</div>
+    <h1>ELECTRONICS<br/><span>SERVICES</span></h1>
+    <p class="hero-sub">Soluciones a problemas de Oficina</p>
+    <p class="hero-desc">Especialistas en sistemas digitales, redes, videovigilancia e impresoras multifuncionales. Diagnóstico profesional y reparación con garantía.</p>
+  </section>
+
+  <!-- IMÁGENES: cambia el src para personalizar -->
+  <div class="images">
+    <div class="img-wrap">
+      <img src="red cctv copiadora.jpg" alt="Electrónica y tecnología de oficina"/>
+      <!-- <span class="img-label">imagen1</span> -->
+    </div>
+    <div class="img-wrap">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=500&fit=crop&auto=format" alt="Servicios de reparación electrónica"/>
+      <!-- <span class="img-label">imagen2</span> -->
+    </div>
+  </div>
+
+  <section class="services">
+    <div class="section-title"><h2>Nuestros Servicios</h2><div class="line"></div></div>
+    <div class="btn-grid">
+      <!-- Botón 1: cambia href para modificar el enlace -->
+      <a class="svc-btn" href="https://www.google.es" target="_blank" rel="noopener">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <span class="svc-label">Sistemas Digitales</span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <!-- Botón 2: cambia href para modificar el enlace -->
+      <a class="svc-btn" href="https://www.google.es" target="_blank" rel="noopener">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+        <span class="svc-label">Redes</span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <!-- Botón 3: cambia href para modificar el enlace -->
+      <a class="svc-btn" href="https://www.google.es" target="_blank" rel="noopener">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <span class="svc-label">CCTV</span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <!-- Botón 4: cambia href para modificar el enlace -->
+      <a class="svc-btn" href="https://www.google.es" target="_blank" rel="noopener">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+        <span class="svc-label">Impresoras Multifuncionales</span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <!-- Botón 5: CONTACTOS -->
+      <a class="svc-btn primary-btn" href="contactos.html">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.09h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <span class="svc-label">Contactos</span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Electronics Services © 2025</span>
+  <span>Servicios Electrónicos Especializados</span>
+</footer>
+</body>
+</html>
